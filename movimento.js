@@ -3,125 +3,180 @@ const toque = window.matchMedia("(pointer: coarse)").matches;
 const celular = window.matchMedia("(max-width: 900px)");
 let rolagem = null;
 
-function prepararCampo() {
+function prepararParticulas() {
+  if (reduzir) return;
   const tela = document.getElementById("campo");
   const abertura = document.querySelector(".abertura");
-  const pincel = tela.getContext("2d", { alpha: true });
-  const base = document.createElement("canvas");
-  const inicio = performance.now();
-  const mouse = { x: -9999, y: -9999, forca: 0, alvo: 0 };
-  const grade = { passo: 19, lado: 15, colunas: 0, linhas: 0, largura: 0, altura: 0, densidade: 1 };
-  const intervalo = toque ? 1000 / 30 : 0;
-  let ultimo = 0;
+  const linhas = [...document.querySelectorAll(".nome-linha")];
+  const pincel = tela.getContext("2d");
+  const ponteiro = { x: -9999, y: -9999, ativo: false };
+  const cores = ["#f5f3ee", "#ffb49c", "#ff8a63", "#ff5b2e"];
+  const grupos = cores.map(() => []);
+  let pontos = [];
+  let largura = 0;
+  let altura = 0;
+  let passo = 5;
   let visivel = true;
   let rodando = false;
+  let dispersao = 0;
+  let calmo = 0;
+  let nascimento = performance.now();
 
-  function medir() {
-    grade.largura = tela.clientWidth;
-    grade.altura = tela.clientHeight;
-    grade.passo = grade.largura < 600 ? 16 : 19;
-    grade.lado = grade.passo - 4;
-    grade.colunas = Math.ceil(grade.largura / grade.passo);
-    grade.linhas = Math.ceil(grade.altura / grade.passo);
-    grade.densidade = Math.min(window.devicePixelRatio || 1, toque ? 1.5 : 2);
-    for (const alvo of [tela, base]) {
-      alvo.width = Math.round(grade.largura * grade.densidade);
-      alvo.height = Math.round(grade.altura * grade.densidade);
-    }
-    const fundo = base.getContext("2d");
-    fundo.setTransform(grade.densidade, 0, 0, grade.densidade, 0, 0);
-    fundo.fillStyle = "rgba(232, 228, 218, 0.035)";
-    for (let linha = 0; linha < grade.linhas; linha += 1) {
-      for (let coluna = 0; coluna < grade.colunas; coluna += 1) {
-        fundo.fillRect(coluna * grade.passo, linha * grade.passo, grade.lado, grade.lado);
+  function amostrar() {
+    largura = tela.clientWidth;
+    altura = tela.clientHeight;
+    const densidade = Math.min(window.devicePixelRatio || 1, toque ? 1.5 : 2);
+    tela.width = Math.round(largura * densidade);
+    tela.height = Math.round(altura * densidade);
+    pincel.setTransform(densidade, 0, 0, densidade, 0, 0);
+    passo = largura < 600 ? 3 : 4;
+    const rascunho = document.createElement("canvas");
+    rascunho.width = largura;
+    rascunho.height = altura;
+    const lapis = rascunho.getContext("2d", { willReadFrequently: true });
+    const caixaTela = tela.getBoundingClientRect();
+    linhas.forEach((linha, n) => {
+      const estilo = getComputedStyle(linha);
+      const trecho = document.createRange();
+      trecho.selectNodeContents(linha);
+      const caixa = trecho.getBoundingClientRect();
+      lapis.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`;
+      lapis.letterSpacing = estilo.letterSpacing;
+      lapis.textBaseline = "alphabetic";
+      lapis.fillStyle = n === 1 ? "#f00" : "#fff";
+      const medida = lapis.measureText(linha.textContent);
+      const escala = caixa.width / (medida.actualBoundingBoxRight + medida.actualBoundingBoxLeft || medida.width);
+      const proporcao = medida.fontBoundingBoxAscent / (medida.fontBoundingBoxAscent + medida.fontBoundingBoxDescent);
+      lapis.save();
+      lapis.translate(caixa.left - caixaTela.left, caixa.top - caixaTela.top + caixa.height * proporcao);
+      lapis.scale(escala, escala);
+      lapis.fillText(linha.textContent, medida.actualBoundingBoxLeft, 0);
+      lapis.restore();
+    });
+    const dados = lapis.getImageData(0, 0, largura, altura).data;
+    const antigos = pontos;
+    pontos = [];
+    for (let y = 0; y < altura; y += passo) {
+      for (let x = 0; x < largura; x += passo) {
+        const indice = (y * largura + x) * 4;
+        if (dados[indice + 3] < 128) continue;
+        const anterior = antigos[pontos.length];
+        const angulo = Math.random() * Math.PI * 2;
+        pontos.push({
+          casaX: x,
+          casaY: y,
+          x: anterior ? anterior.x : Math.random() * largura,
+          y: anterior ? anterior.y : Math.random() * altura,
+          vx: 0,
+          vy: 0,
+          calor: 0,
+          brasa: dados[indice + 1] < 128,
+          fugaX: Math.cos(angulo) * (0.4 + Math.random()),
+          fugaY: Math.sin(angulo) * (0.4 + Math.random()) - 1.2,
+        });
       }
     }
-    pincel.setTransform(grade.densidade, 0, 0, grade.densidade, 0, 0);
-    desenhar(performance.now());
+    if (!antigos.length) nascimento = performance.now();
+    document.documentElement.classList.add("particulas-ok");
+    acordar();
   }
 
-  function desenhar(agora) {
-    const decorrido = (agora - inicio) / 1000;
-    const frente = decorrido * 0.75 - 0.15;
-    const raio = grade.largura < 600 ? 90 : 150;
-    const alcance = raio * 2.6;
-    if (toque && !reduzir) {
-      mouse.x = grade.largura * (0.5 + 0.32 * Math.sin(decorrido * 0.45));
-      mouse.y = grade.altura * (0.42 + 0.22 * Math.sin(decorrido * 0.7 + 1));
-      mouse.alvo = 0.75;
-    }
-    mouse.forca += (mouse.alvo - mouse.forca) * 0.08;
-    pincel.clearRect(0, 0, grade.largura, grade.altura);
-    pincel.drawImage(base, 0, 0, grade.largura, grade.altura);
-    const ondaViva = !reduzir && frente < 1.3;
-    if (!ondaViva && mouse.forca < 0.03) return;
-    for (let linha = 0; linha < grade.linhas; linha += 1) {
-      const y = linha * grade.passo;
-      const dy = y - mouse.y;
-      const linhaPerto = Math.abs(dy) < alcance;
-      if (!ondaViva && !linhaPerto) continue;
-      for (let coluna = 0; coluna < grade.colunas; coluna += 1) {
-        const x = coluna * grade.passo;
-        const dx = x - mouse.x;
-        let brasa = 0;
-        if (ondaViva) {
-          const diagonal = (coluna / grade.colunas + 1 - linha / grade.linhas) / 2;
-          brasa = Math.max(0, 1 - Math.abs(frente - diagonal) * 7) * 0.85;
-        }
-        if (linhaPerto && Math.abs(dx) < alcance) {
-          brasa = Math.max(brasa, Math.exp(-(dx * dx + dy * dy) / (2 * raio * raio)) * mouse.forca);
-        }
-        if (brasa > 0.03) {
-          const forca = Math.min(brasa, 1);
-          const tamanho = grade.lado * (0.35 + 0.65 * forca);
-          const recuo = (grade.lado - tamanho) / 2;
-          pincel.fillStyle = `rgba(255, 91, 46, ${forca * 0.9})`;
-          pincel.fillRect(x + recuo, y + recuo, tamanho, tamanho);
-        }
-      }
-    }
-  }
-
-  function quadro(agora) {
+  function quadro() {
     if (!visivel || document.hidden) {
       rodando = false;
       return;
     }
-    if (agora - ultimo >= intervalo) {
-      ultimo = agora;
-      desenhar(agora);
+    const raio = largura < 600 ? 70 : 120;
+    const raio2 = raio * raio;
+    const alcance = dispersao * Math.min(largura, 900) * 0.55;
+    const mola = 0.012 + 0.043 * Math.min(1, (performance.now() - nascimento) / 1800);
+    let movimento = 0;
+    grupos.forEach((grupo) => (grupo.length = 0));
+    for (const ponto of pontos) {
+      const alvoX = ponto.casaX + ponto.fugaX * alcance;
+      const alvoY = ponto.casaY + ponto.fugaY * alcance;
+      ponto.vx += (alvoX - ponto.x) * mola;
+      ponto.vy += (alvoY - ponto.y) * mola;
+      if (ponteiro.ativo) {
+        const dx = ponto.x - ponteiro.x;
+        const dy = ponto.y - ponteiro.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < raio2) {
+          const d = Math.sqrt(d2) || 1;
+          const forca = (1 - d / raio) * 7;
+          ponto.vx += (dx / d) * forca;
+          ponto.vy += (dy / d) * forca;
+          ponto.calor = Math.min(1, ponto.calor + (1 - d / raio) * 0.5);
+        }
+      }
+      ponto.vx *= 0.8;
+      ponto.vy *= 0.8;
+      ponto.x += ponto.vx;
+      ponto.y += ponto.vy;
+      ponto.calor *= 0.965;
+      movimento += Math.abs(ponto.vx) + Math.abs(ponto.vy);
+      const nivel = ponto.brasa ? 3 : Math.min(3, Math.floor(ponto.calor * 4));
+      grupos[nivel].push(ponto);
+    }
+    pincel.clearRect(0, 0, largura, altura);
+    const lado = passo - (passo > 3 ? 1 : 0.6);
+    grupos.forEach((grupo, n) => {
+      pincel.fillStyle = cores[n];
+      for (const ponto of grupo) pincel.fillRect(ponto.x, ponto.y, lado, lado);
+    });
+    calmo = movimento / (pontos.length || 1) < 0.02 && !ponteiro.ativo ? calmo + 1 : 0;
+    if (calmo > 30) {
+      rodando = false;
+      return;
     }
     requestAnimationFrame(quadro);
   }
 
-  function rodar() {
-    if (reduzir || rodando || !visivel) return;
+  function acordar() {
+    calmo = 0;
+    if (rodando || !visivel) return;
     rodando = true;
     requestAnimationFrame(quadro);
   }
 
-  if (!toque) {
-    window.addEventListener(
-      "pointermove",
-      (evento) => {
-        const caixa = tela.getBoundingClientRect();
-        mouse.x = evento.clientX - caixa.left;
-        mouse.y = evento.clientY - caixa.top;
-        mouse.alvo = mouse.y >= 0 && mouse.y <= caixa.height ? 1 : 0;
-      },
-      { passive: true },
-    );
-    document.addEventListener("pointerleave", () => {
-      mouse.alvo = 0;
-    });
+  function apontar(x, y) {
+    const caixa = tela.getBoundingClientRect();
+    ponteiro.x = x - caixa.left;
+    ponteiro.y = y - caixa.top;
+    ponteiro.ativo = ponteiro.y > -50 && ponteiro.y < caixa.height + 50;
+    if (ponteiro.ativo) acordar();
   }
-  document.addEventListener("visibilitychange", rodar);
 
-  new ResizeObserver(medir).observe(tela);
+  window.addEventListener("pointermove", (evento) => {
+    if (evento.pointerType === "mouse") apontar(evento.clientX, evento.clientY);
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => {
+    ponteiro.ativo = false;
+  });
+  window.addEventListener("touchstart", (evento) => apontar(evento.touches[0].clientX, evento.touches[0].clientY), { passive: true });
+  window.addEventListener("touchmove", (evento) => apontar(evento.touches[0].clientX, evento.touches[0].clientY), { passive: true });
+  window.addEventListener("touchend", () => {
+    ponteiro.ativo = false;
+  }, { passive: true });
+  window.addEventListener("scroll", () => {
+    dispersao = Math.min(1, window.scrollY / abertura.offsetHeight);
+    acordar();
+  }, { passive: true });
+  document.addEventListener("visibilitychange", acordar);
+
+  let espera = 0;
+  const observador = new ResizeObserver(() => {
+    clearTimeout(espera);
+    espera = setTimeout(amostrar, 120);
+  });
   new IntersectionObserver((entradas) => {
     visivel = entradas[0].isIntersecting;
-    rodar();
+    acordar();
   }).observe(abertura);
+  document.fonts.load('700 100px "Bricolage Grotesque"').then(() => document.fonts.ready).then(() => {
+    amostrar();
+    observador.observe(tela);
+  });
 }
 
 function prepararMenu() {
@@ -281,21 +336,17 @@ function prepararRolagem() {
     gsap.ticker.lagSmoothing(0);
   }
 
-  const linhasDoNome = [...document.querySelectorAll(".nome-linha")].map(dividirEmLetras);
-  const entrada = gsap.timeline({ delay: 0.15 });
-  linhasDoNome.forEach((letras, i) => {
-    entrada.from(letras, { yPercent: 118, rotate: 7, duration: 1.4, stagger: 0.045 }, i * 0.14);
-  });
+  const entrada = gsap.timeline({ delay: 0.6 });
   entrada
-    .from(".abertura-texto p", { y: 28, opacity: 0, duration: 1 }, 0.75)
+    .from(".abertura-texto p, .dica", { y: 28, opacity: 0, duration: 1, stagger: 0.1 }, 0.75)
     .from(".abertura-texto .contatos li", { y: 18, opacity: 0, duration: 0.9, stagger: 0.06 }, 0.95)
     .from(".assinatura, .trilho-papel, .trilho-nav, .trilho-base, .menu-botao", { opacity: 0, x: -12, duration: 1.2, stagger: 0.06 }, 0.4);
 
-  gsap.to(".nome", {
-    yPercent: -22,
-    opacity: 0.12,
-    ease: "none",
-    scrollTrigger: { trigger: ".abertura", start: "top top", end: "bottom top", scrub: 0.8 },
+  ScrollTrigger.create({
+    trigger: ".sobre",
+    start: "top 55%",
+    end: "bottom 45%",
+    toggleClass: { targets: document.documentElement, className: "claro" },
   });
 
   gsap.to(".progresso span", {
@@ -444,7 +495,7 @@ function prepararCursor() {
   });
 }
 
-prepararCampo();
+prepararParticulas();
 prepararRelogio();
 prepararMarca();
 if (window.gsap && window.ScrollTrigger && !reduzir) prepararRolagem();

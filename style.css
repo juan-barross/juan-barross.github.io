@@ -6,11 +6,28 @@
   --cinza: #8f8a80;
   --risco: #2a2926;
   --apagado: #2c2b28;
-  --serifa: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-  --texto: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --serifa: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --texto: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --trilho: 13.5rem;
   --suave: cubic-bezier(0.19, 1, 0.22, 1);
   --margem: clamp(1.25rem, 4vw, 4rem);
+}
+
+html.claro {
+  --noite: #efebe3;
+  --osso: #2b2a27;
+  --papel: #111111;
+  --cinza: #6d685f;
+  --risco: #d5cfc4;
+  --apagado: #cdc6ba;
+}
+
+html,
+body,
+.trilho,
+.menu,
+body :where(p, h1, h2, h3, li, a, span, time, button, b, strong, figcaption, section, article, footer, nav, ol, ul, div) {
+  transition: color 0.8s ease, background-color 0.8s ease, border-color 0.8s ease;
 }
 
 *,
@@ -181,11 +198,11 @@ main {
 .nome {
   margin: 0;
   font-family: var(--serifa);
-  font-weight: 400;
+  font-weight: 700;
   font-variation-settings: "opsz" 96;
-  font-size: clamp(5rem, 19vw, 19rem);
-  line-height: 0.82;
-  letter-spacing: -0.035em;
+  font-size: clamp(4.5rem, 17.5vw, 19rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
   display: flex;
   flex-direction: column;
 }
@@ -196,8 +213,13 @@ main {
 }
 
 .nome-linha:nth-child(2) {
-  padding-left: 0.62em;
-  font-style: italic;
+  padding-left: 0.5em;
+  color: var(--brasa);
+}
+
+html.particulas-ok .nome,
+html.particulas-ok .nome-linha {
+  color: transparent;
 }
 
 .abertura-texto {
@@ -207,10 +229,43 @@ main {
 }
 
 .abertura-texto p {
-  margin: 0 0 1.5rem;
-  font-size: 1.2rem;
-  line-height: 1.55;
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.4;
   color: var(--osso);
+}
+
+.dica {
+  position: absolute;
+  left: 0;
+  bottom: 2rem;
+  margin: 0;
+  color: var(--cinza);
+  font-size: 0.85rem;
+}
+
+.dica::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.6rem;
+  background: var(--brasa);
+  vertical-align: 0.05em;
+}
+
+.dica-toque {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .dica-mouse {
+    display: none;
+  }
+
+  .dica-toque {
+    display: inline;
+  }
 }
 
 .contatos {
@@ -241,7 +296,6 @@ main {
   margin: 0;
   font-family: var(--serifa);
   font-weight: 500;
-  font-style: italic;
   font-variation-settings: "opsz" 48;
   font-size: clamp(2rem, 3.6vw, 3rem);
   line-height: 1;
@@ -306,7 +360,6 @@ main {
   display: block;
   font-family: var(--serifa);
   font-size: 1.15rem;
-  font-style: italic;
   font-weight: 500;
   margin-bottom: 0.2rem;
 }
@@ -564,7 +617,6 @@ main {
 
 .fim-email {
   font-family: var(--serifa);
-  font-style: italic;
   font-variation-settings: "opsz" 96;
   font-size: clamp(2rem, 7vw, 7rem);
   line-height: 1;
@@ -594,7 +646,6 @@ main {
   width: fit-content;
   font-family: var(--serifa);
   font-size: 1.45rem;
-  font-style: italic;
   font-variation-settings: "opsz" 30;
   line-height: 1;
   text-decoration: none;
@@ -854,7 +905,6 @@ html[data-lang="en"] .idioma-marca {
 
   .etapa:hover .etapa-titulo {
     transform: translateX(0.6rem);
-    font-style: italic;
   }
 }
 
@@ -885,7 +935,6 @@ html[data-lang="en"] .idioma-marca {
   align-items: center;
   white-space: nowrap;
   font-family: var(--serifa);
-  font-style: italic;
   font-variation-settings: "opsz" 96;
   font-size: clamp(2.4rem, 5.5vw, 5.25rem);
   line-height: 1.1;
@@ -1047,7 +1096,6 @@ html[data-lang="en"] .idioma-marca {
   }
 
   .menu-lista li:nth-child(even) a {
-    font-style: italic;
   }
 
   .menu.aberto .menu-lista a {
@@ -1085,15 +1133,16 @@ html[data-lang="en"] .idioma-marca {
 
   .abertura {
     min-height: calc(100svh - 3.75rem);
-    padding: 3rem 0 3.5rem;
+    align-content: center;
+    padding: 3rem 0 4.5rem;
   }
 
   .nome {
-    font-size: 26vw;
+    font-size: 29vw;
   }
 
   .nome-linha:nth-child(2) {
-    padding-left: 0.3em;
+    padding-left: 0.12em;
   }
 
   .abertura-texto {

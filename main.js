@@ -151,7 +151,7 @@ function prepararMapa() {
 
   function desenharRotulos() {
     const tamanho = estado.largura < 600 ? 10 : 12;
-    pincel.font = `${tamanho}px "Schibsted Grotesk", Arial, sans-serif`;
+    pincel.font = `${tamanho}px "Bricolage Grotesque", Arial, sans-serif`;
     pincel.textBaseline = "top";
     estado.faixas.forEach((faixa) => {
       const emFoco = estado.cidadeEmFoco === faixa.cidade;
