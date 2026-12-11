@@ -345,7 +345,7 @@ function prepararRolagem() {
   ScrollTrigger.create({
     trigger: ".sobre",
     start: "top 55%",
-    end: "bottom 45%",
+    end: "bottom 75%",
     toggleClass: { targets: document.documentElement, className: "claro" },
   });
 
@@ -382,36 +382,6 @@ function prepararRolagem() {
       })
       .from(dividirEmPalavras(etapa.querySelector(".etapa-titulo")), { yPercent: 110, duration: 1.1, stagger: 0.04 }, 0.2)
       .from(etapa.querySelectorAll(".etapa-quando, .etapa-onde, .etapa-texto"), { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.3);
-  });
-
-  const numero = (valor) => Math.round(valor).toLocaleString(document.documentElement.dataset.lang === "en" ? "en-US" : "pt-BR");
-  document.querySelectorAll("[data-contar]").forEach((alvo) => {
-    const total = Number(alvo.dataset.contar);
-    const estado = { valor: 0 };
-    alvo.textContent = numero(0);
-    gsap.to(estado, {
-      valor: total,
-      duration: 2.2,
-      ease: "power3.out",
-      scrollTrigger: { trigger: alvo, start: "top 90%", once: true },
-      onUpdate: () => (alvo.textContent = numero(estado.valor)),
-    });
-    document.querySelectorAll("[data-escolher]").forEach((botao) =>
-      botao.addEventListener("click", () => (alvo.textContent = numero(estado.valor))),
-    );
-  });
-
-  ScrollTrigger.batch(".prova, .principio", {
-    start: "top 90%",
-    once: true,
-    onEnter: (elementos) => gsap.from(elementos, { y: 50, opacity: 0, duration: 1.2, stagger: 0.12 }),
-  });
-
-  gsap.from(dividirEmPalavras(document.querySelector(".jeito-titulo")), {
-    yPercent: 110,
-    duration: 1.1,
-    stagger: 0.04,
-    scrollTrigger: { trigger: ".jeito", start: "top 85%", once: true },
   });
 
   const voltas = [...document.querySelectorAll(".faixa")].map((faixa) => {

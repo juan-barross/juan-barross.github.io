@@ -918,6 +918,7 @@ html[data-lang="en"] .idioma-marca {
 }
 
 .faixa-trilho {
+  width: max-content;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1253,61 +1254,6 @@ html[data-lang="en"] .idioma-marca {
   }
 }
 
-.provas {
-  margin: 7rem 0 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 3rem 2.5rem;
-}
-
-.prova {
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--risco);
-}
-
-.prova-numero {
-  margin: 0;
-  font-weight: 600;
-  font-variation-settings: "opsz" 96;
-  font-size: clamp(3rem, 5.6vw, 5.5rem);
-  line-height: 1;
-  letter-spacing: -0.045em;
-  color: var(--papel);
-  white-space: nowrap;
-}
-
-.prova-numero small {
-  font-size: 0.38em;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--cinza);
-}
-
-.prova-texto {
-  margin: 1rem 0 0.75rem;
-  max-width: 17rem;
-  color: var(--osso);
-  font-size: 0.98rem;
-  line-height: 1.45;
-}
-
-.prova-fonte {
-  margin: 0;
-  color: var(--cinza);
-  font-size: 0.82rem;
-}
-
-.prova-fonte::before {
-  content: "";
-  display: inline-block;
-  width: 0.4rem;
-  height: 0.4rem;
-  margin-right: 0.5rem;
-  background: var(--brasa);
-  vertical-align: 0.06em;
-}
-
-.jeito,
 .habilidades {
   margin: 8rem 0 0;
 }
@@ -1318,33 +1264,6 @@ html[data-lang="en"] .idioma-marca {
   font-size: clamp(1.6rem, 2.4vw, 2.25rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
-}
-
-.principios {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.5rem 3rem;
-}
-
-.principio {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--papel);
-}
-
-.principio h4 {
-  margin: 0 0 0.85rem;
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-
-.principio p {
-  margin: 0;
-  color: var(--osso);
 }
 
 .habilidades .jeito-titulo {
@@ -1374,30 +1293,9 @@ html[data-lang="en"] .idioma-marca {
 }
 
 @media (max-width: 900px) {
-  .provas {
-    margin-top: 4.5rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem 1.25rem;
-  }
-
-  .prova-numero {
-    font-size: clamp(2.4rem, 11vw, 3.5rem);
-  }
-
-  .prova-texto {
-    font-size: 0.9rem;
-  }
-
-  .jeito,
   .habilidades {
     margin-top: 5rem;
   }
-
-  .principios {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
-
 }
 
 .fita {
@@ -1414,11 +1312,14 @@ html[data-lang="en"] .idioma-marca {
 }
 
 .fita-trilho {
-  display: inline-flex;
+  display: flex;
+  width: max-content;
   will-change: transform;
 }
 
 .fita-item {
+  flex-shrink: 0;
+  white-space: nowrap;
   display: inline-flex;
   align-items: baseline;
   gap: 0.35em;
