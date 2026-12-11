@@ -1253,6 +1253,216 @@ html[data-lang="en"] .idioma-marca {
   }
 }
 
+.provas {
+  margin: 7rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3rem 2.5rem;
+}
+
+.prova {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--risco);
+}
+
+.prova-numero {
+  margin: 0;
+  font-weight: 600;
+  font-variation-settings: "opsz" 96;
+  font-size: clamp(3rem, 5.6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--papel);
+  white-space: nowrap;
+}
+
+.prova-numero small {
+  font-size: 0.38em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--cinza);
+}
+
+.prova-texto {
+  margin: 1rem 0 0.75rem;
+  max-width: 17rem;
+  color: var(--osso);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.prova-fonte {
+  margin: 0;
+  color: var(--cinza);
+  font-size: 0.82rem;
+}
+
+.prova-fonte::before {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.5rem;
+  background: var(--brasa);
+  vertical-align: 0.06em;
+}
+
+.jeito,
+.habilidades {
+  margin: 8rem 0 0;
+}
+
+.jeito-titulo {
+  margin: 0 0 2.5rem;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.principios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+}
+
+.principio {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--papel);
+}
+
+.principio h4 {
+  margin: 0 0 0.85rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.principio p {
+  margin: 0;
+  color: var(--osso);
+}
+
+.habilidades .jeito-titulo {
+  margin-bottom: 1.5rem;
+}
+
+.habilidades .faixa {
+  margin: 0 calc(var(--margem) * -1);
+  padding: 0.6rem 0;
+}
+
+.faixa li {
+  font-weight: 600;
+}
+
+.faixa-vazada li {
+  color: var(--cinza);
+  font-weight: 500;
+}
+
+.faixa-vazada .faixa-trilho {
+  animation-direction: reverse;
+}
+
+.faixa.faixa-js .faixa-trilho {
+  animation: none;
+}
+
+@media (max-width: 900px) {
+  .provas {
+    margin-top: 4.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.25rem;
+  }
+
+  .prova-numero {
+    font-size: clamp(2.4rem, 11vw, 3.5rem);
+  }
+
+  .prova-texto {
+    font-size: 0.9rem;
+  }
+
+  .jeito,
+  .habilidades {
+    margin-top: 5rem;
+  }
+
+  .principios {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+}
+
+.fita {
+  margin: 0 calc(var(--margem) * -1);
+  padding: 1.5rem 0;
+  overflow: hidden;
+  border-top: 1px solid var(--risco);
+  border-bottom: 1px solid var(--risco);
+  white-space: nowrap;
+}
+
+.fita + .projeto {
+  border-top: 0;
+}
+
+.fita-trilho {
+  display: inline-flex;
+  will-change: transform;
+}
+
+.fita-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--osso);
+}
+
+.fita-item b {
+  font-weight: 600;
+  color: var(--brasa);
+}
+
+.fita-item small {
+  font-size: 0.5em;
+  color: var(--cinza);
+  letter-spacing: 0;
+}
+
+.fita-item::after {
+  content: "";
+  align-self: center;
+  width: 0.22em;
+  height: 0.22em;
+  margin: 0 0.9em;
+  background: var(--risco);
+}
+
+.faixa-fim {
+  margin: 0 calc(var(--margem) * -1) 1rem;
+  padding: 0;
+}
+
+.faixa-fim li {
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  color: var(--papel);
+}
+
+.faixa-fim li::after {
+  width: 0.12em;
+  height: 0.12em;
+}
+
 @media (pointer: coarse) {
   body::after {
     display: none;

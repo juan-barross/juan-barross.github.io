@@ -384,11 +384,74 @@ function prepararRolagem() {
       .from(etapa.querySelectorAll(".etapa-quando, .etapa-onde, .etapa-texto"), { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.3);
   });
 
-  gsap.from(".faixa", {
-    opacity: 0,
-    y: 40,
-    duration: 1.4,
-    scrollTrigger: { trigger: ".faixa", start: "top 92%", once: true },
+  const numero = (valor) => Math.round(valor).toLocaleString(document.documentElement.dataset.lang === "en" ? "en-US" : "pt-BR");
+  document.querySelectorAll("[data-contar]").forEach((alvo) => {
+    const total = Number(alvo.dataset.contar);
+    const estado = { valor: 0 };
+    alvo.textContent = numero(0);
+    gsap.to(estado, {
+      valor: total,
+      duration: 2.2,
+      ease: "power3.out",
+      scrollTrigger: { trigger: alvo, start: "top 90%", once: true },
+      onUpdate: () => (alvo.textContent = numero(estado.valor)),
+    });
+    document.querySelectorAll("[data-escolher]").forEach((botao) =>
+      botao.addEventListener("click", () => (alvo.textContent = numero(estado.valor))),
+    );
+  });
+
+  ScrollTrigger.batch(".prova, .principio", {
+    start: "top 90%",
+    once: true,
+    onEnter: (elementos) => gsap.from(elementos, { y: 50, opacity: 0, duration: 1.2, stagger: 0.12 }),
+  });
+
+  gsap.from(dividirEmPalavras(document.querySelector(".jeito-titulo")), {
+    yPercent: 110,
+    duration: 1.1,
+    stagger: 0.04,
+    scrollTrigger: { trigger: ".jeito", start: "top 85%", once: true },
+  });
+
+  const voltas = [...document.querySelectorAll(".faixa")].map((faixa) => {
+    faixa.classList.add("faixa-js");
+    const trilhos = faixa.querySelectorAll(".faixa-trilho");
+    const direcao = Number(faixa.dataset.direcao);
+    return gsap.fromTo(
+      trilhos,
+      { xPercent: direcao > 0 ? 0 : -100 },
+      { xPercent: direcao > 0 ? -100 : 0, duration: toque ? 28 : 40, ease: "none", repeat: -1 },
+    );
+  });
+  const inclinar = [...document.querySelectorAll(".faixa-trilho")].map((trilho) =>
+    gsap.quickTo(trilho, "skewX", { duration: 0.5, ease: "power3.out" }),
+  );
+  document.querySelectorAll(".fita").forEach((fita) => {
+    const direcao = Number(fita.dataset.direcao);
+    gsap.fromTo(
+      fita.querySelector(".fita-trilho"),
+      { xPercent: direcao > 0 ? 0 : -33.333 },
+      {
+        xPercent: direcao > 0 ? -33.333 : 0,
+        ease: "none",
+        scrollTrigger: { trigger: fita, start: "top bottom", end: "bottom top", scrub: 0.7 },
+      },
+    );
+  });
+
+  ScrollTrigger.create({
+    start: 0,
+    end: "max",
+    onUpdate: (gatilho) => {
+      const velocidade = gatilho.getVelocity();
+      const forca = Math.min(Math.abs(velocidade) / 300, 5);
+      voltas.forEach((volta) => gsap.to(volta, { timeScale: 1 + forca, duration: 0.25, overwrite: true }));
+      voltas.forEach((volta) => gsap.to(volta, { timeScale: 1, duration: 1.2, delay: 0.25 }));
+      inclinar.forEach((ir) => ir(gsap.utils.clamp(-8, 8, velocidade / -150)));
+      clearTimeout(gatilho.repouso);
+      gatilho.repouso = setTimeout(() => inclinar.forEach((ir) => ir(0)), 120);
+    },
   });
 
   document.querySelectorAll(".projeto-cabeca h2, .sobre-titulo, .pergunta, .cifra-legenda, .projeto-sub").forEach((elemento) => {

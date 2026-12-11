@@ -93,6 +93,29 @@
     <p class="manifesto" lang="pt">Hoje estagio no ICA, onde construo um agente de IA para geocientistas da Petrobras. Este ano também fui monitor de Modelagem e Programação e líder do AWS Campus Builder na PUC-Rio, onde estudo Inteligência Artificial.</p>
     <p class="manifesto" lang="en">Today I intern at ICA, where I build an AI agent for Petrobras geoscientists. This year I was also a teaching assistant for Modeling and Programming and the AWS Campus Builder lead at PUC-Rio, where I study Artificial Intelligence.</p>
 
+    <div class="provas">
+      <div class="prova">
+        <p class="prova-numero"><span data-contar="3877">3.877</span></p>
+        <p class="prova-texto"><span lang="pt">extratos de contrato lidos e procurados um a um no portal federal</span><span lang="en">contract notices read and looked up one by one on the federal portal</span></p>
+        <p class="prova-fonte">Lacuna</p>
+      </div>
+      <div class="prova">
+        <p class="prova-numero"><span data-contar="400">400</span><small>/409</small></p>
+        <p class="prova-texto"><span lang="pt">campos certos com o modelo que ajustei, contra 337 das regras escritas à mão</span><span lang="en">fields right with the model I fine-tuned, against 337 for hand-written rules</span></p>
+        <p class="prova-fonte">Lacuna</p>
+      </div>
+      <div class="prova">
+        <p class="prova-numero"><span data-contar="48">48</span><small>/48</small></p>
+        <p class="prova-texto"><span lang="pt">perguntas de negócio certas pelo agente que consulta a camada única de métricas</span><span lang="en">business questions answered right by the agent querying the single metrics layer</span></p>
+        <p class="prova-fonte">Reconcile</p>
+      </div>
+      <div class="prova">
+        <p class="prova-numero"><span data-contar="265">265</span><small lang="pt"> mil</small><small lang="en">k</small></p>
+        <p class="prova-texto"><span lang="pt">artigos sem resumo que encontrei na base do agente e passei a sinalizar</span><span lang="en">papers without an abstract that I found in the agent's database and now flag</span></p>
+        <p class="prova-fonte">ICA</p>
+      </div>
+    </div>
+
     <ol class="trajetoria">
       <li class="etapa">
         <p class="etapa-quando"><span lang="pt">2026 até hoje</span><span lang="en">2026 to now</span></p>
@@ -130,15 +153,43 @@
       </li>
     </ol>
 
-    <div class="faixa" role="region" aria-label="Ferramentas / Tools">
-      <ul class="faixa-trilho">
-        <li>Python</li><li>SQL</li><li>dbt</li><li>MetricFlow</li><li>DuckDB</li><li>Power BI</li><li>LLMs</li><li lang="pt">agentes de IA</li><li lang="en">AI agents</li><li>LoRA</li><li>Modal</li><li>Streamlit</li><li>Git</li><li>AWS</li>
-      </ul>
-      <ul class="faixa-trilho" aria-hidden="true">
-        <li>Python</li><li>SQL</li><li>dbt</li><li>MetricFlow</li><li>DuckDB</li><li>Power BI</li><li>LLMs</li><li lang="pt">agentes de IA</li><li lang="en">AI agents</li><li>LoRA</li><li>Modal</li><li>Streamlit</li><li>Git</li><li>AWS</li>
+    <div class="jeito">
+      <h3 class="jeito-titulo"><span lang="pt">Como eu trabalho</span><span lang="en">How I work</span></h3>
+      <ul class="principios">
+        <li class="principio">
+          <h4><span lang="pt">Começo pela pergunta</span><span lang="en">I start with the question</span></h4>
+          <p lang="pt">Antes de abrir os dados, escrevo o que eles precisam responder. Foi assim que três números diferentes para a mesma pergunta viraram o Reconcile.</p>
+          <p lang="en">Before opening the data, I write down what it has to answer. That is how three different numbers for the same question became Reconcile.</p>
+        </li>
+        <li class="principio">
+          <h4><span lang="pt">Testo o que construo</span><span lang="en">I test what I build</span></h4>
+          <p lang="pt">No Reconcile, reintroduzi cinco divergências numa cópia do banco para ver se os testes pegavam cada uma. No Lacuna, comparei o modelo com as regras que eu tinha escrito antes.</p>
+          <p lang="en">In Reconcile, I put five discrepancies back into a copy of the database to see if the tests caught each one. In Lacuna, I compared the model with the rules I had written before.</p>
+        </li>
+        <li class="principio">
+          <h4><span lang="pt">Digo o que não sei</span><span lang="en">I say what I don't know</span></h4>
+          <p lang="pt">O agente do ICA avisa quando um artigo não tem resumo, em vez de inventar um. No Lacuna, deixo claro que um extrato sem par não prova irregularidade.</p>
+          <p lang="en">The ICA agent says when a paper has no abstract instead of making one up. In Lacuna, I make clear that a missing match does not prove wrongdoing.</p>
+        </li>
       </ul>
     </div>
+
+    <div class="habilidades" aria-label="Ferramentas / Tools">
+      <h3 class="jeito-titulo"><span lang="pt">Com o que eu trabalho</span><span lang="en">What I work with</span></h3>
+      <div class="faixa" data-direcao="1">
+        <ul class="faixa-trilho"><li>Python</li><li>SQL</li><li>dbt</li><li>MetricFlow</li><li>DuckDB</li><li>Power BI</li><li>Streamlit</li><li>Git</li><li>GitHub Actions</li></ul>
+        <ul class="faixa-trilho" aria-hidden="true"><li>Python</li><li>SQL</li><li>dbt</li><li>MetricFlow</li><li>DuckDB</li><li>Power BI</li><li>Streamlit</li><li>Git</li><li>GitHub Actions</li></ul>
+      </div>
+      <div class="faixa faixa-vazada" data-direcao="-1">
+        <ul class="faixa-trilho"><li>LLMs</li><li><span lang="pt">agentes de IA</span><span lang="en">AI agents</span></li><li><span lang="pt">ajuste fino com LoRA</span><span lang="en">LoRA fine-tuning</span></li><li>Qwen2.5</li><li>Modal</li><li>Hugging Face</li><li>AWS</li></ul>
+        <ul class="faixa-trilho" aria-hidden="true"><li>LLMs</li><li><span lang="pt">agentes de IA</span><span lang="en">AI agents</span></li><li><span lang="pt">ajuste fino com LoRA</span><span lang="en">LoRA fine-tuning</span></li><li>Qwen2.5</li><li>Modal</li><li>Hugging Face</li><li>AWS</li></ul>
+      </div>
+    </div>
   </section>
+
+  <div class="fita" data-direcao="-1" aria-hidden="true">
+    <div class="fita-trilho"><span class="fita-item">Rio de Janeiro <b>153</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Macaé <b>110</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Saquarema <b>95</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Niterói <b>88</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Nova Iguaçu <b>68</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Cordeiro <b>52</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Belford Roxo <b>46</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">São José do Vale do Rio Preto <b>19</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Armação dos Búzios <b>12</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Quissamã <b>9</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Casimiro de Abreu <b>7</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Angra dos Reis <b>1</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Sumidouro <b>1</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Rio de Janeiro <b>153</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Macaé <b>110</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Saquarema <b>95</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Niterói <b>88</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Nova Iguaçu <b>68</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Cordeiro <b>52</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Belford Roxo <b>46</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">São José do Vale do Rio Preto <b>19</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Armação dos Búzios <b>12</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Quissamã <b>9</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Casimiro de Abreu <b>7</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Angra dos Reis <b>1</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Sumidouro <b>1</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Rio de Janeiro <b>153</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Macaé <b>110</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Saquarema <b>95</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Niterói <b>88</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Nova Iguaçu <b>68</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Cordeiro <b>52</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Belford Roxo <b>46</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">São José do Vale do Rio Preto <b>19</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Armação dos Búzios <b>12</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Quissamã <b>9</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Casimiro de Abreu <b>7</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Angra dos Reis <b>1</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span><span class="fita-item">Sumidouro <b>1</b> <small lang="pt">sem par</small><small lang="en">unmatched</small></span></div>
+  </div>
 
   <article class="projeto" id="lacuna" aria-labelledby="lacuna-titulo">
     <header class="projeto-cabeca">
@@ -188,6 +239,10 @@
       </aside>
     </div>
   </article>
+
+  <div class="fita" data-direcao="1" aria-hidden="true">
+    <div class="fita-trilho"><span class="fita-item"><b>167</b> <small lang="pt">marketing</small><small lang="en">marketing</small></span><span class="fita-item"><b>147</b> <small lang="pt">vendas</small><small lang="en">sales</small></span><span class="fita-item"><b>25</b> <small lang="pt">operação</small><small lang="en">operations</small></span><span class="fita-item"><span lang="pt">Quantos lojistas a Olist conquistou em março de 2018?</span><span lang="en">How many sellers did Olist win in March 2018?</span></span><span class="fita-item"><b>167</b> <small lang="pt">marketing</small><small lang="en">marketing</small></span><span class="fita-item"><b>147</b> <small lang="pt">vendas</small><small lang="en">sales</small></span><span class="fita-item"><b>25</b> <small lang="pt">operação</small><small lang="en">operations</small></span><span class="fita-item"><span lang="pt">Quantos lojistas a Olist conquistou em março de 2018?</span><span lang="en">How many sellers did Olist win in March 2018?</span></span><span class="fita-item"><b>167</b> <small lang="pt">marketing</small><small lang="en">marketing</small></span><span class="fita-item"><b>147</b> <small lang="pt">vendas</small><small lang="en">sales</small></span><span class="fita-item"><b>25</b> <small lang="pt">operação</small><small lang="en">operations</small></span><span class="fita-item"><span lang="pt">Quantos lojistas a Olist conquistou em março de 2018?</span><span lang="en">How many sellers did Olist win in March 2018?</span></span></div>
+  </div>
 
   <article class="projeto" id="reconcile" aria-labelledby="reconcile-titulo">
     <header class="projeto-cabeca">
@@ -244,6 +299,10 @@
     </div>
   </article>
 
+  <div class="fita" data-direcao="-1" aria-hidden="true">
+    <div class="fita-trilho"><span class="fita-item"><b>1,6 p.p.</b> <small lang="pt">modelo de propensão</small><small lang="en">propensity model</small></span><span class="fita-item"><b>3,3 p.p.</b> <small lang="pt">mandar ao acaso</small><small lang="en">random targeting</small></span><span class="fita-item"><b>5,9 p.p.</b> <small lang="pt">meu modelo de uplift</small><small lang="en">my uplift model</small></span><span class="fita-item"><b>1,6 p.p.</b> <small lang="pt">modelo de propensão</small><small lang="en">propensity model</small></span><span class="fita-item"><b>3,3 p.p.</b> <small lang="pt">mandar ao acaso</small><small lang="en">random targeting</small></span><span class="fita-item"><b>5,9 p.p.</b> <small lang="pt">meu modelo de uplift</small><small lang="en">my uplift model</small></span><span class="fita-item"><b>1,6 p.p.</b> <small lang="pt">modelo de propensão</small><small lang="en">propensity model</small></span><span class="fita-item"><b>3,3 p.p.</b> <small lang="pt">mandar ao acaso</small><small lang="en">random targeting</small></span><span class="fita-item"><b>5,9 p.p.</b> <small lang="pt">meu modelo de uplift</small><small lang="en">my uplift model</small></span></div>
+  </div>
+
   <article class="projeto" id="persuadables" aria-labelledby="persuadables-titulo">
     <header class="projeto-cabeca">
       <h2 id="persuadables-titulo">Persuadables</h2>
@@ -282,7 +341,10 @@
   </article>
 
   <footer class="fim">
-    <p class="fim-convite"><span lang="pt">Vamos conversar?</span><span lang="en">Want to talk?</span></p>
+    <div class="faixa faixa-fim" data-direcao="1">
+      <ul class="faixa-trilho"><li><span lang="pt">Vamos conversar?</span><span lang="en">Want to talk?</span></li><li><span lang="pt">Vamos conversar?</span><span lang="en">Want to talk?</span></li><li><span lang="pt">Vamos conversar?</span><span lang="en">Want to talk?</span></li><li><span lang="pt">Vamos conversar?</span><span lang="en">Want to talk?</span></li></ul>
+      <ul class="faixa-trilho" aria-hidden="true"><li><span lang="pt">Vamos conversar?</span><span lang="en">Want to talk?</span></li><li><span lang="pt">Vamos conversar?</span><span lang="en">Want to talk?</span></li><li><span lang="pt">Vamos conversar?</span><span lang="en">Want to talk?</span></li><li><span lang="pt">Vamos conversar?</span><span lang="en">Want to talk?</span></li></ul>
+    </div>
     <a class="fim-email" href="mailto:juanbarros192@gmail.com">juanbarros192@gmail.com</a>
     <ul class="contatos">
       <li><a href="https://github.com/juan-barross">GitHub</a></li>
