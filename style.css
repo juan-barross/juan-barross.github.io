@@ -327,19 +327,103 @@ html.particulas-ok .nome-linha {
   color: var(--osso);
 }
 
-.mapa-extratos {
-  margin: 5rem 0 0;
+.historia {
+  position: relative;
+  height: 560vh;
+  margin: 3rem calc(var(--margem) * -1) 0;
+}
+
+.palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 2rem;
+  padding: 4.5rem var(--margem) 2rem;
+}
+
+.passos {
+  display: grid;
+  min-height: 9rem;
+}
+
+.passo {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem 2rem;
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: opacity 0.5s var(--suave), transform 0.9s var(--suave);
+}
+
+.passo.ativo {
+  opacity: 1;
+  transform: none;
+}
+
+.passo-numero {
+  margin: 0;
+  font-family: var(--serifa);
+  font-weight: 600;
+  font-variation-settings: "opsz" 96;
+  font-size: clamp(3.5rem, 8vw, 8.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: var(--brasa);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.passo-texto {
+  margin: 0 0 0.35rem;
+  max-width: 25rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.4;
+  color: var(--osso);
 }
 
 .tela-extratos {
   position: relative;
+  min-height: 0;
 }
 
 #extratos {
   display: block;
   width: 100%;
+  height: 100%;
   cursor: crosshair;
-  touch-action: manipulation;
+  touch-action: pan-y;
+}
+
+.palco-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  color: var(--cinza);
+  font-size: 0.88rem;
+}
+
+.marcas {
+  list-style: none;
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.marcas li {
+  width: 1.75rem;
+  height: 3px;
+  background: var(--risco);
+  transition: background-color 0.4s ease;
+}
+
+.marcas li.feita {
+  background: var(--brasa);
 }
 
 .ficha {
@@ -362,21 +446,6 @@ html.particulas-ok .nome-linha {
   font-size: 1.15rem;
   font-weight: 500;
   margin-bottom: 0.2rem;
-}
-
-.mapa-extratos figcaption {
-  margin-top: 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem 3rem;
-  color: var(--cinza);
-  font-size: 0.9rem;
-}
-
-.mapa-extratos figcaption p {
-  margin: 0;
-  max-width: 24rem;
 }
 
 .legenda {
@@ -797,96 +866,158 @@ html[data-lang="en"] .idioma-marca {
   border-top: 1px solid var(--risco);
 }
 
+.sobre-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4rem 7rem;
+  align-items: start;
+}
+
+.sobre-lado {
+  position: sticky;
+  top: 14vh;
+}
+
 .manifesto {
-  margin: 2.75rem 0 0;
-  max-width: 21em;
+  margin: 2.5rem 0 0;
   font-family: var(--serifa);
   font-variation-settings: "opsz" 60;
-  font-size: clamp(1.75rem, 3.5vw, 3.4rem);
-  line-height: 1.14;
-  letter-spacing: -0.012em;
+  font-size: clamp(1.8rem, 2.9vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   color: var(--papel);
 }
 
+.sobre-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 3rem;
+  padding: 0.9rem 1.35rem;
+  border: 1px solid var(--papel);
+  color: var(--papel);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.4s var(--suave), color 0.4s var(--suave);
+}
+
+.sobre-cv::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--brasa);
+  transition: transform 0.5s var(--suave);
+}
+
+.sobre-cv:hover {
+  background: var(--papel);
+  color: var(--noite);
+}
+
+.sobre-cv:hover::after {
+  transform: rotate(90deg) scale(1.3);
+}
+
 .trajetoria {
+  position: relative;
   list-style: none;
-  margin: 8rem 0 0;
-  padding: 0;
-  border-bottom: 1px solid var(--risco);
+  margin: 0.6rem 0 0;
+  padding: 0 0 0 2.75rem;
+}
+
+.trajetoria::before,
+.trajetoria::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  width: 1px;
+  background: var(--risco);
+}
+
+.trajetoria::after {
+  background: var(--brasa);
+  transform-origin: top;
+  transform: scaleY(var(--progresso, 1));
 }
 
 .etapa {
   position: relative;
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 0.4rem 3rem;
-  grid-template-rows: auto 1fr;
-  align-items: start;
-  padding: 2.75rem 0 3rem;
+  padding: 0 0 6rem;
+}
+
+.etapa:last-child {
+  padding-bottom: 0;
 }
 
 .etapa::before,
-.etapa::after {
+.etapa:first-child::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  transform-origin: left;
+  left: -2.75rem;
+  top: 0.45rem;
+  width: 7px;
+  height: 7px;
+  z-index: 1;
 }
 
 .etapa::before {
-  background: var(--risco);
-  transform: scaleX(var(--linha, 1));
+  background: var(--noite);
+  box-shadow: 0 0 0 1px var(--cinza);
+  transition: background-color 0.5s ease, box-shadow 0.5s ease, transform 0.7s var(--suave);
 }
 
-.etapa::after {
+.etapa.chegou::before {
   background: var(--brasa);
-  transform: scaleX(0);
-  transition: transform 1s var(--suave);
+  box-shadow: 0 0 0 1px var(--brasa);
+  transform: scale(1.45);
+}
+
+.etapa:first-child::after {
+  box-shadow: 0 0 0 1px var(--brasa);
+  animation: pulso 2.4s ease-out infinite;
+}
+
+@keyframes pulso {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: scale(3.4);
+    opacity: 0;
+  }
 }
 
 .etapa-quando {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  margin: 0.55rem 0 0;
+  margin: 0 0 0.9rem;
   color: var(--cinza);
   font-size: 0.9rem;
-}
-
-.etapa:first-child .etapa-quando::before {
-  content: "";
-  display: inline-block;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-right: 0.55rem;
-  background: var(--brasa);
-  vertical-align: 0.08em;
+  font-variant-numeric: tabular-nums;
 }
 
 .etapa-titulo {
-  grid-column: 2;
   margin: 0;
   font-family: var(--serifa);
-  font-weight: 400;
-  font-variation-settings: "opsz" 60;
-  font-size: clamp(1.7rem, 2.5vw, 2.45rem);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  transition: transform 0.8s var(--suave);
+  font-weight: 500;
+  font-variation-settings: "opsz" 72;
+  font-size: clamp(2rem, 3.3vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: transform 0.8s var(--suave), color 0.5s ease;
 }
 
 .etapa-onde {
-  grid-column: 2;
-  margin: 0.7rem 0 0;
+  margin: 0.85rem 0 0;
   color: var(--cinza);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .etapa-texto {
-  grid-column: 3;
-  grid-row: 1 / span 2;
+  max-width: 36rem;
+  margin-top: 1.6rem;
   color: var(--osso);
 }
 
@@ -899,12 +1030,8 @@ html[data-lang="en"] .idioma-marca {
 }
 
 @media (hover: hover) {
-  .etapa:hover::after {
-    transform: scaleX(1);
-  }
-
   .etapa:hover .etapa-titulo {
-    transform: translateX(0.6rem);
+    transform: translateX(0.5rem);
   }
 }
 
@@ -1154,33 +1281,70 @@ html[data-lang="en"] .idioma-marca {
     padding: 6rem 0 0;
   }
 
+  .sobre-grade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4rem;
+  }
+
+  .sobre-lado {
+    position: static;
+  }
+
   .manifesto {
+    margin-top: 1.75rem;
+  }
+
+  .sobre-cv {
     margin-top: 2rem;
   }
 
   .trajetoria {
-    margin-top: 4.5rem;
+    padding-left: 2rem;
   }
 
   .etapa {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 2rem 0 2.25rem;
+    padding-bottom: 4rem;
   }
 
-  .etapa-quando,
-  .etapa-titulo,
-  .etapa-onde,
-  .etapa-texto {
-    grid-column: 1;
-    grid-row: auto;
+  .etapa::before,
+  .etapa:first-child::after {
+    left: -2rem;
   }
 
-  .etapa-quando {
-    margin: 0 0 0.75rem;
+  .historia {
+    height: 520vh;
+    margin-top: 2rem;
   }
 
-  .etapa-texto {
-    margin-top: 1.1rem;
+  .palco {
+    gap: 1.25rem;
+    padding: 4.75rem var(--margem) 1.25rem;
+  }
+
+  .passos {
+    min-height: 11rem;
+  }
+
+  .passo {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+  }
+
+  .passo-numero {
+    font-size: 4.25rem;
+  }
+
+  .passo-texto {
+    font-size: 1.02rem;
+  }
+
+  .palco-base {
+    font-size: 0.78rem;
+  }
+
+  .legenda {
+    gap: 0.3rem 1rem;
   }
 
   .faixa {
@@ -1212,10 +1376,6 @@ html[data-lang="en"] .idioma-marca {
   .cifra-legenda,
   .regra {
     font-size: 1.15rem;
-  }
-
-  .mapa-extratos {
-    margin-top: 3.5rem;
   }
 
   .ficha {

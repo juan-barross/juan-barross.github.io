@@ -14,13 +14,6 @@ const CIDADES = [
   ["Sumidouro", 0, 0, 1, 0],
 ];
 
-const CORES = {
-  casou: "#e8e4da",
-  provavel: "#e8e4da",
-  semPar: "#ff5b2e",
-  fora: "#2c2b28",
-};
-
 const TEXTOS = {
   pt: {
     extratos: "extratos lidos",
@@ -53,6 +46,9 @@ function escolherIdioma(novo) {
     botao.setAttribute("aria-pressed", String(botao.dataset.escolher === novo));
   });
   document.getElementById("extratos").setAttribute("aria-label", TEXTOS[novo].rotulo);
+  document.querySelectorAll(".passo-numero").forEach((elemento) => {
+    elemento.textContent = numero(Number(elemento.dataset.valor));
+  });
   localStorage.setItem("idioma", novo);
 }
 
@@ -66,135 +62,263 @@ function numero(valor) {
   return valor.toLocaleString(idioma === "pt" ? "pt-BR" : "en-US");
 }
 
-const ORDEM = ["casou", "provavel", "semPar", "fora"];
-const ALTURA_ROTULO = 34;
+const TIPOS = ["casou", "provavel", "semPar", "fora"];
+const BRANCO = [232, 228, 218];
+const BRASA = [255, 91, 46];
+const ESCURO = [48, 46, 43];
+const MEDIO = [96, 92, 85];
+const PALETA = [
+  { casou: [...BRANCO, 0.9], provavel: [...BRANCO, 0.9], semPar: [...BRANCO, 0.9], fora: [...BRANCO, 0.9] },
+  { casou: [...BRANCO, 1], provavel: [...BRANCO, 1], semPar: [...BRANCO, 1], fora: [...ESCURO, 1] },
+  { casou: [...BRANCO, 1], provavel: [...BRANCO, 1], semPar: [...MEDIO, 1], fora: [...ESCURO, 1] },
+  { casou: [...BRANCO, 0.32], provavel: [...BRANCO, 0.32], semPar: [...BRASA, 1], fora: [...ESCURO, 0.7] },
+  { casou: [...BRANCO, 1], provavel: [...BRANCO, 1], semPar: [...BRASA, 1], fora: [...ESCURO, 1] },
+];
+const ULTIMO = PALETA.length - 1;
 
-function prepararMapa() {
+function suave(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function limitar(valor, minimo, maximo) {
+  return Math.min(maximo, Math.max(minimo, valor));
+}
+
+function prepararHistoria() {
+  const figura = document.getElementById("historia");
   const tela = document.getElementById("extratos");
+  const caixa = tela.parentElement;
   const ficha = document.getElementById("ficha");
   const pincel = tela.getContext("2d");
-  const estado = { lado: 8, espaco: 2, quadrados: [], faixas: [], largura: 0, progresso: movimentoReduzido ? 2 : 0, cidadeEmFoco: null };
+  const passos = [...figura.querySelectorAll(".passo")];
+  const marcas = [...figura.querySelectorAll(".marcas li")];
+  const cidades = CIDADES.map(([nome, ...quantidades], indice) => ({ nome, indice, quantidades, total: quantidades.reduce((a, b) => a + b, 0) }));
+  const porSemPar = [...cidades].sort((a, b) => b.quantidades[2] - a.quantidades[2]);
 
-  function linhasNecessarias(colunas) {
-    const separadores = CIDADES.length - 1;
-    for (let linhas = 8; linhas < 400; linhas += 1) {
-      const usadas = CIDADES.reduce((soma, [, ...tipos]) => soma + Math.ceil(tipos.reduce((a, b) => a + b, 0) / linhas), 0);
-      if (usadas + separadores <= colunas) return linhas;
-    }
-    return 400;
+  let semente = 7;
+  const sortear = () => {
+    semente = (semente * 16807) % 2147483647;
+    return semente / 2147483647;
+  };
+  const quadrados = [];
+  cidades.forEach((cidade) => {
+    TIPOS.forEach((tipo, i) => {
+      for (let k = 0; k < cidade.quantidades[i]; k += 1) quadrados.push({ tipo, cidade: cidade.indice, sorte: sortear() });
+    });
+  });
+
+  const medida = { largura: 0, altura: 0, passo: 10, lado: 8, linhas: 1, base: 0, faixas: [] };
+  let alvo = 0;
+  let atual = 0;
+  let ativo = -1;
+  let animando = false;
+  let emFoco = null;
+
+  function colunasDaCidade(linhas) {
+    return cidades.reduce((soma, cidade) => soma + Math.ceil(cidade.total / linhas), 0) + cidades.length - 1;
   }
 
   function medir() {
-    const largura = tela.clientWidth;
-    estado.largura = largura;
-    estado.lado = largura < 600 ? 4 : largura < 1000 ? 6 : 8;
-    estado.espaco = largura < 600 ? 1 : 2;
-    const passo = estado.lado + estado.espaco;
-    const colunas = Math.floor((largura + estado.espaco) / passo);
-    const linhas = linhasNecessarias(colunas);
-    estado.quadrados = [];
-    estado.faixas = [];
-    let coluna = 0;
-    CIDADES.forEach(([nome, ...quantidades], cidade) => {
-      const total = quantidades.reduce((a, b) => a + b, 0);
-      const largo = Math.ceil(total / linhas);
-      const tipos = ORDEM.flatMap((tipo, i) => Array(quantidades[i]).fill(tipo));
-      tipos.forEach((tipo, k) => {
-        const linhaDeBaixo = Math.floor(k / largo);
-        estado.quadrados.push({
-          tipo,
-          cidade,
-          x: (coluna + (k % largo)) * passo,
-          y: (linhas - 1 - linhaDeBaixo) * passo,
-        });
-      });
-      estado.faixas.push({ nome, cidade, x0: coluna * passo, x1: (coluna + largo) * passo - estado.espaco });
-      coluna += largo + 1;
-    });
-    const altura = linhas * passo - estado.espaco + ALTURA_ROTULO;
-    estado.base = linhas * passo - estado.espaco;
+    const largura = caixa.clientWidth;
+    const altura = caixa.clientHeight;
+    if (!largura || !altura) return;
+    const rotulo = largura < 600 ? 34 : 42;
+    const util = altura - rotulo;
+    let passo = largura < 600 ? 6 : 13;
+    let linhas = 1;
+    while (passo > 3) {
+      const colunas = Math.floor(largura / passo);
+      linhas = Math.floor(util / passo);
+      let minimas = linhas;
+      while (minimas > 8 && colunasDaCidade(minimas - 1) <= colunas) minimas -= 1;
+      if (colunasDaCidade(linhas) <= colunas) {
+        linhas = Math.max(minimas, Math.min(linhas, Math.ceil(minimas * 1.15)));
+        break;
+      }
+      passo -= 1;
+    }
+    medida.largura = largura;
+    medida.altura = altura;
+    medida.passo = passo;
+    medida.lado = passo - (passo > 7 ? 2 : 1);
+    medida.linhas = linhas;
+    medida.base = util;
+    posicionar();
     const densidade = window.devicePixelRatio || 1;
-    tela.style.height = `${altura}px`;
     tela.width = Math.round(largura * densidade);
     tela.height = Math.round(altura * densidade);
     pincel.setTransform(densidade, 0, 0, densidade, 0, 0);
     desenhar();
   }
 
-  function corDe(quadrado) {
-    const fase = estado.progresso;
-    const chegada = quadrado.x / estado.largura;
-    if (fase < 1 && chegada > fase) return null;
-    if (quadrado.tipo === "semPar") return fase >= 1 + chegada ? CORES.semPar : CORES.fora;
-    return CORES[quadrado.tipo];
+  function posicionar() {
+    const { passo, linhas, base } = medida;
+    const topo = base - linhas * passo;
+    const colunasA = Math.ceil(quadrados.length / linhas);
+    const margemA = Math.max(0, (medida.largura - colunasA * passo) / 2);
+    [...quadrados]
+      .sort((a, b) => a.sorte - b.sorte)
+      .forEach((quadrado, k) => {
+        quadrado.a = { x: margemA + (k % colunasA) * passo, y: topo + Math.floor(k / colunasA) * passo };
+      });
+
+    const comparaveis = quadrados.filter((q) => q.tipo !== "fora").sort((a, b) => TIPOS.indexOf(a.tipo) - TIPOS.indexOf(b.tipo));
+    const fora = quadrados.filter((q) => q.tipo === "fora");
+    const largo = Math.ceil(comparaveis.length / linhas);
+    const margemB = Math.max(0, (medida.largura - (largo + 3 + Math.ceil(fora.length / linhas)) * passo) / 2);
+    comparaveis.forEach((quadrado, k) => {
+      quadrado.b = { x: margemB + Math.floor(k / linhas) * passo, y: topo + (k % linhas) * passo };
+    });
+    fora.forEach((quadrado, k) => {
+      quadrado.b = { x: margemB + (largo + 3 + Math.floor(k / linhas)) * passo, y: topo + (k % linhas) * passo };
+    });
+
+    medida.faixas = [];
+    let coluna = 0;
+    const ordem = ["semPar", "casou", "provavel", "fora"];
+    porSemPar.forEach((cidade) => {
+      const largura = Math.ceil(cidade.total / linhas);
+      quadrados
+        .filter((q) => q.cidade === cidade.indice)
+        .sort((a, b) => ordem.indexOf(a.tipo) - ordem.indexOf(b.tipo))
+        .forEach((quadrado, k) => {
+          quadrado.c = { x: (coluna + (k % largura)) * passo, y: base - passo - Math.floor(k / largura) * passo };
+        });
+      medida.faixas.push({ cidade, x0: coluna * passo, x1: (coluna + largura) * passo - (passo - medida.lado) });
+      coluna += largura + 1;
+    });
+    quadrados.forEach((quadrado) => {
+      quadrado.atraso = quadrado.b.x / Math.max(medida.largura, 1);
+    });
+  }
+
+  function fase(trecho) {
+    return limitar((atual - trecho - 0.2) / 0.6, 0, 1);
   }
 
   function desenhar() {
-    pincel.clearRect(0, 0, tela.width, tela.height);
-    estado.quadrados.forEach((quadrado) => {
-      const cor = corDe(quadrado);
-      if (!cor) return;
-      const foraDeFoco = estado.cidadeEmFoco !== null && quadrado.cidade !== estado.cidadeEmFoco;
-      pincel.globalAlpha = foraDeFoco ? 0.18 : 1;
-      if (quadrado.tipo === "provavel") {
+    const { lado, largura, altura } = medida;
+    if (!largura) return;
+    pincel.clearRect(0, 0, largura, altura);
+    const trecho = Math.min(Math.floor(atual), ULTIMO - 1);
+    const u = fase(trecho);
+    const de = trecho === 0 ? "a" : "b";
+    const para = trecho === ULTIMO - 1 ? "c" : "b";
+    quadrados.forEach((quadrado) => {
+      const atraso = trecho === 0 ? quadrado.sorte : quadrado.atraso;
+      const t = suave(limitar((u - atraso * 0.45) / 0.55, 0, 1));
+      const origem = quadrado[de];
+      const destino = quadrado[para];
+      const x = origem.x + (destino.x - origem.x) * t;
+      const y = origem.y + (destino.y - origem.y) * t;
+      const c0 = PALETA[trecho][quadrado.tipo];
+      const c1 = PALETA[trecho + 1][quadrado.tipo];
+      const r = Math.round(c0[0] + (c1[0] - c0[0]) * t);
+      const g = Math.round(c0[1] + (c1[1] - c0[1]) * t);
+      const b = Math.round(c0[2] + (c1[2] - c0[2]) * t);
+      let alfa = c0[3] + (c1[3] - c0[3]) * t;
+      if (emFoco !== null && quadrado.cidade !== emFoco) alfa *= 0.2;
+      const cor = `rgba(${r},${g},${b},${alfa})`;
+      if (quadrado.tipo === "provavel" && atual > 1.6) {
         pincel.strokeStyle = cor;
         pincel.lineWidth = 1;
-        pincel.strokeRect(quadrado.x + 0.5, quadrado.y + 0.5, estado.lado - 1, estado.lado - 1);
+        pincel.strokeRect(x + 0.5, y + 0.5, lado - 1, lado - 1);
       } else {
         pincel.fillStyle = cor;
-        pincel.fillRect(quadrado.x, quadrado.y, estado.lado, estado.lado);
+        pincel.fillRect(x, y, lado, lado);
       }
     });
-    pincel.globalAlpha = 1;
-    desenharRotulos();
+    if (atual > ULTIMO - 0.8) desenharRotulos(fase(ULTIMO - 1));
   }
 
-  function desenharRotulos() {
-    const tamanho = estado.largura < 600 ? 10 : 12;
-    pincel.font = `${tamanho}px "Bricolage Grotesque", Arial, sans-serif`;
+  function desenharRotulos(opacidade) {
+    const pequeno = medida.largura < 600;
+    pincel.globalAlpha = opacidade;
     pincel.textBaseline = "top";
-    estado.faixas.forEach((faixa) => {
-      const emFoco = estado.cidadeEmFoco === faixa.cidade;
-      const espaco = faixa.x1 - faixa.x0;
-      if (!emFoco && pincel.measureText(faixa.nome).width > espaco) return;
-      pincel.fillStyle = emFoco ? "#f5f3ee" : "#8f8a80";
-      pincel.fillRect(faixa.x0, estado.base + 8, Math.max(espaco, 1), 1);
-      const x = Math.min(faixa.x0, estado.largura - pincel.measureText(faixa.nome).width);
-      pincel.fillText(faixa.nome, x, estado.base + 15);
+    medida.faixas.forEach(({ cidade, x0, x1 }) => {
+      const focada = emFoco === cidade.indice;
+      const espaco = x1 - x0;
+      pincel.font = `${pequeno ? 10 : 12}px "Bricolage Grotesque", Arial, sans-serif`;
+      const cabeNome = pincel.measureText(cidade.nome).width <= espaco;
+      pincel.font = `600 ${pequeno ? 10 : 13}px "Bricolage Grotesque", Arial, sans-serif`;
+      const quantidade = numero(cidade.quantidades[2]);
+      const cabeNumero = pincel.measureText(quantidade).width <= espaco + 2;
+      if (!cabeNumero && !focada) return;
+      pincel.fillStyle = "#ff5b2e";
+      pincel.fillText(quantidade, x0, medida.base + 6);
+      if (!cabeNome && !focada) return;
+      pincel.font = `${pequeno ? 10 : 12}px "Bricolage Grotesque", Arial, sans-serif`;
+      pincel.fillStyle = focada ? "#f5f3ee" : "#8f8a80";
+      const x = Math.min(x0, medida.largura - pincel.measureText(cidade.nome).width);
+      pincel.fillText(cidade.nome, x, medida.base + (pequeno ? 19 : 24));
     });
+    pincel.globalAlpha = 1;
   }
 
-  function animar() {
-    if (movimentoReduzido) return;
-    const inicio = performance.now();
-    const duracao = 2600;
-    function quadro(agora) {
-      const t = Math.min(1, (agora - inicio) / duracao);
-      estado.progresso = (1 - Math.pow(1 - t, 3)) * 2;
-      desenhar();
-      if (t < 1) requestAnimationFrame(quadro);
+  function contar(elemento, de, ate) {
+    if (movimentoReduzido || de === ate) {
+      elemento.textContent = numero(ate);
+      return;
     }
-    requestAnimationFrame(quadro);
+    const inicio = performance.now();
+    const passoQuadro = (agora) => {
+      const t = Math.min(1, (agora - inicio) / 750);
+      elemento.textContent = numero(Math.round(de + (ate - de) * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) requestAnimationFrame(passoQuadro);
+    };
+    requestAnimationFrame(passoQuadro);
+  }
+
+  function ativar(indice) {
+    if (indice === ativo) return;
+    const anterior = ativo >= 0 ? Number(passos[ativo].querySelector(".passo-numero").dataset.valor) : 0;
+    ativo = indice;
+    passos.forEach((passo, i) => passo.classList.toggle("ativo", i === indice));
+    marcas.forEach((marca, i) => marca.classList.toggle("feita", i <= indice));
+    const elemento = passos[indice].querySelector(".passo-numero");
+    contar(elemento, anterior, Number(elemento.dataset.valor));
+    if (indice < ULTIMO) mostrarFicha(null);
+  }
+
+  function lerRolagem() {
+    const caixaFigura = figura.getBoundingClientRect();
+    const percurso = caixaFigura.height - window.innerHeight;
+    const fracao = limitar(-caixaFigura.top / Math.max(percurso, 1), 0, 1);
+    alvo = limitar(fracao * (ULTIMO + 0.5) - 0.15, 0, ULTIMO);
+    if (movimentoReduzido) alvo = Math.round(alvo);
+    ativar(Math.round(limitar(alvo, 0, ULTIMO)));
+    if (!animando) {
+      animando = true;
+      requestAnimationFrame(quadro);
+    }
+  }
+
+  function quadro() {
+    const diferenca = alvo - atual;
+    atual = movimentoReduzido || Math.abs(diferenca) < 0.002 ? alvo : atual + diferenca * 0.11;
+    desenhar();
+    if (atual !== alvo) requestAnimationFrame(quadro);
+    else animando = false;
   }
 
   function cidadeNoPonto(evento) {
-    const caixa = tela.getBoundingClientRect();
-    const x = evento.clientX - caixa.left;
-    const y = evento.clientY - caixa.top;
-    const faixa = estado.faixas.find((f) => x >= f.x0 - estado.espaco && x <= f.x1 + estado.espaco);
-    return faixa ? { cidade: faixa.cidade, x, y } : null;
+    const limites = tela.getBoundingClientRect();
+    const x = evento.clientX - limites.left;
+    const y = evento.clientY - limites.top;
+    const faixa = medida.faixas.find((f) => x >= f.x0 - 2 && x <= f.x1 + 2);
+    return faixa ? { cidade: faixa.cidade.indice, x, y } : null;
   }
 
-  function mostrarFicha(alvo) {
-    if (!alvo || estado.progresso < 2) {
+  function mostrarFicha(alvoFicha) {
+    if (!alvoFicha || atual < ULTIMO - 0.05) {
       ficha.hidden = true;
-      if (estado.cidadeEmFoco !== null) {
-        estado.cidadeEmFoco = null;
+      if (emFoco !== null) {
+        emFoco = null;
         desenhar();
       }
       return;
     }
-    const [nome, casou, provavel, semPar, fora] = CIDADES[alvo.cidade];
+    const [nome, casou, provavel, semPar, fora] = CIDADES[alvoFicha.cidade];
     const textos = TEXTOS[idioma];
     const titulo = document.createElement("strong");
     titulo.textContent = nome;
@@ -212,11 +336,11 @@ function prepararMapa() {
     });
     ficha.replaceChildren(titulo, ...linhas);
     const metade = 115;
-    ficha.style.left = `${Math.min(Math.max(alvo.x, metade), tela.clientWidth - metade)}px`;
-    ficha.style.top = `${Math.max(alvo.y, 150)}px`;
+    ficha.style.left = `${limitar(alvoFicha.x, metade, tela.clientWidth - metade)}px`;
+    ficha.style.top = `${Math.max(alvoFicha.y, 150)}px`;
     ficha.hidden = false;
-    if (estado.cidadeEmFoco !== alvo.cidade) {
-      estado.cidadeEmFoco = alvo.cidade;
+    if (emFoco !== alvoFicha.cidade) {
+      emFoco = alvoFicha.cidade;
       desenhar();
     }
   }
@@ -230,19 +354,11 @@ function prepararMapa() {
     if (evento.target !== tela) mostrarFicha(null);
   });
 
-  new ResizeObserver(medir).observe(tela);
+  new ResizeObserver(medir).observe(caixa);
   document.fonts.ready.then(desenhar);
-
-  const observador = new IntersectionObserver(
-    (entradas) => {
-      if (entradas.some((entrada) => entrada.isIntersecting)) {
-        observador.disconnect();
-        animar();
-      }
-    },
-    { threshold: 0.35 },
-  );
-  observador.observe(tela);
+  window.addEventListener("scroll", lerRolagem, { passive: true });
+  window.addEventListener("resize", lerRolagem);
+  lerRolagem();
 }
 
 function prepararRespostas() {
@@ -294,7 +410,7 @@ escolherIdioma(idiomaInicial());
 document.querySelectorAll("[data-escolher]").forEach((botao) => {
   botao.addEventListener("click", () => escolherIdioma(botao.dataset.escolher));
 });
-prepararMapa();
+prepararHistoria();
 prepararRespostas();
 prepararPlacar();
 prepararNavegacao();

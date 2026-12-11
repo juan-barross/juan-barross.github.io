@@ -369,20 +369,26 @@ function prepararRolagem() {
     );
   });
 
+  gsap.fromTo(
+    ".trajetoria",
+    { "--progresso": 0 },
+    { "--progresso": 1, ease: "none", scrollTrigger: { trigger: ".trajetoria", start: "top 60%", end: "bottom 60%", scrub: 0.5 } },
+  );
+
   document.querySelectorAll(".etapa").forEach((etapa) => {
-    const linha = { valor: 0 };
-    etapa.style.setProperty("--linha", 0);
+    ScrollTrigger.create({
+      trigger: etapa,
+      start: "top 60%",
+      onEnter: () => etapa.classList.add("chegou"),
+      onLeaveBack: () => etapa.classList.remove("chegou"),
+    });
     gsap
-      .timeline({ scrollTrigger: { trigger: etapa, start: "top 88%", once: true } })
-      .to(linha, {
-        valor: 1,
-        duration: 1.4,
-        ease: "expo.inOut",
-        onUpdate: () => etapa.style.setProperty("--linha", linha.valor.toFixed(3)),
-      })
-      .from(dividirEmPalavras(etapa.querySelector(".etapa-titulo")), { yPercent: 110, duration: 1.1, stagger: 0.04 }, 0.2)
-      .from(etapa.querySelectorAll(".etapa-quando, .etapa-onde, .etapa-texto"), { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.3);
+      .timeline({ scrollTrigger: { trigger: etapa, start: "top 85%", once: true } })
+      .from(dividirEmPalavras(etapa.querySelector(".etapa-titulo")), { yPercent: 110, duration: 1.1, stagger: 0.05 }, 0)
+      .from(etapa.querySelectorAll(".etapa-quando, .etapa-onde, .etapa-texto"), { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.15);
   });
+
+  gsap.from(".sobre-cv", { y: 20, opacity: 0, duration: 1, scrollTrigger: { trigger: ".sobre-cv", start: "top 92%", once: true } });
 
   const voltas = [...document.querySelectorAll(".faixa")].map((faixa) => {
     faixa.classList.add("faixa-js");
@@ -434,11 +440,17 @@ function prepararRolagem() {
   });
 
   document.querySelectorAll(".cifra").forEach((cifra) => {
+    const porcento = cifra.textContent.trim().match(/^(\d+)%$/);
+    const contar = () => {
+      if (!porcento) return embaralharPartes(cifra, 1.2);
+      const valor = { n: 0 };
+      gsap.to(valor, { n: Number(porcento[1]), duration: 1.8, ease: "power3.out", onUpdate: () => (cifra.textContent = `${Math.round(valor.n)}%`) });
+    };
     gsap.from(cifra, {
       yPercent: 18,
       opacity: 0,
       duration: 1.4,
-      scrollTrigger: { trigger: cifra, start: "top 85%", once: true, onEnter: () => embaralharPartes(cifra, 1.2) },
+      scrollTrigger: { trigger: cifra, start: "top 85%", once: true, onEnter: contar },
     });
   });
 
@@ -455,7 +467,7 @@ function prepararRolagem() {
     },
   });
 
-  ScrollTrigger.batch(".texto > p, .ficha-tecnica, .mapa-extratos figcaption, .regra", {
+  ScrollTrigger.batch(".texto > p, .ficha-tecnica, .regra", {
     start: "top 90%",
     once: true,
     onEnter: (elementos) => gsap.from(elementos, { y: 36, opacity: 0, duration: 1.1, stagger: 0.09 }),
@@ -480,7 +492,25 @@ function prepararRolagem() {
     transformOrigin: "left",
     duration: 1.6,
     stagger: 0.18,
-    scrollTrigger: { trigger: ".efeito", start: "top 85%", once: true },
+    scrollTrigger: {
+      trigger: ".efeito",
+      start: "top 85%",
+      once: true,
+      onEnter: () =>
+        document.querySelectorAll(".efeito-linha b").forEach((rotulo, i) => {
+          const final = rotulo.textContent;
+          const alvo = Number(rotulo.closest(".efeito-linha").style.getPropertyValue("--valor"));
+          const valor = { n: 0 };
+          gsap.to(valor, {
+            n: alvo,
+            duration: 1.6,
+            delay: i * 0.18,
+            ease: "expo.out",
+            onUpdate: () => (rotulo.textContent = `${valor.n.toFixed(1).replace(".", ",")} p.p.`),
+            onComplete: () => (rotulo.textContent = final),
+          });
+        }),
+    },
   });
 
   const email = document.querySelector(".fim-email");
