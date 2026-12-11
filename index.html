@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Barros</title>
+<meta name="description" content="Juan Barros estuda Inteligência Artificial na PUC-Rio. Três projetos de dados e IA: Lacuna, Reconcile e Persuadables.">
+<meta property="og:title" content="Juan Barros">
+<meta property="og:description" content="Três projetos de dados e IA: Lacuna, Reconcile e Persuadables.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400..500&family=Schibsted+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#sobre"><span lang="pt">Pular para o conteúdo</span><span lang="en">Skip to content</span></a>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="trilho">
+  <a class="assinatura" href="#topo">Juan Barros</a>
+  <p class="trilho-papel"><span lang="pt">Dados e IA, PUC-Rio</span><span lang="en">Data and AI, PUC-Rio</span></p>
+  <nav class="trilho-nav" aria-label="Seções">
+    <span class="nav-marca" aria-hidden="true"></span>
+    <ol>
+      <li><a href="#sobre" data-secao="sobre"><span class="nav-nome"><span lang="pt">Sobre</span><span lang="en">About</span></span></a></li>
+      <li><a href="#lacuna" data-secao="lacuna"><span class="nav-nome">Lacuna</span></a></li>
+      <li><a href="#reconcile" data-secao="reconcile"><span class="nav-nome">Reconcile</span></a></li>
+      <li><a href="#persuadables" data-secao="persuadables"><span class="nav-nome">Persuadables</span></a></li>
+    </ol>
+  </nav>
+  <div class="trilho-base">
+    <p class="relogio"><span>Rio de Janeiro</span> <time id="relogio"></time></p>
+    <ul class="trilho-links">
+      <li><a href="https://github.com/juan-barross">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/juan-barrosss">LinkedIn</a></li>
+      <li><a href="mailto:juanbarros192@gmail.com">E-mail</a></li>
+      <li><a href="assets/Juan_Barros_Curriculo.pdf"><span lang="pt">Currículo</span><span lang="en">Résumé</span></a></li>
+    </ul>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <span class="idioma-marca" aria-hidden="true"></span>
+      <button type="button" data-escolher="pt" aria-pressed="true">PT</button>
+      <button type="button" data-escolher="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu"><span class="menu-botao-texto"><span lang="pt">Menu</span><span lang="en">Menu</span></span><span class="menu-botao-icone" aria-hidden="true"><i></i><i></i></span></button>
+  <div class="progresso" aria-hidden="true"><span></span></div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <ol class="menu-lista">
+      <li><a href="#sobre"><span lang="pt">Sobre</span><span lang="en">About</span></a></li>
+      <li><a href="#lacuna">Lacuna</a></li>
+      <li><a href="#reconcile">Reconcile</a></li>
+      <li><a href="#persuadables">Persuadables</a></li>
+    </ol>
+  </nav>
+  <div class="menu-base">
+    <ul class="trilho-links">
+      <li><a href="https://github.com/juan-barross">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/juan-barrosss">LinkedIn</a></li>
+      <li><a href="mailto:juanbarros192@gmail.com">E-mail</a></li>
+      <li><a href="assets/Juan_Barros_Curriculo.pdf"><span lang="pt">Currículo</span><span lang="en">Résumé</span></a></li>
+    </ul>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <span class="idioma-marca" aria-hidden="true"></span>
+      <button type="button" data-escolher="pt" aria-pressed="true">PT</button>
+      <button type="button" data-escolher="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="abertura" id="topo">
+    <canvas class="campo" id="campo" aria-hidden="true"></canvas>
+    <h1 class="nome"><span class="nome-linha">Juan</span><span class="nome-linha">Barros</span></h1>
+    <div class="abertura-texto">
+      <p lang="pt">Estudo Inteligência Artificial na PUC-Rio e estagio no ICA, o laboratório de inteligência computacional da universidade. Cada projeto aqui começa com uma pergunta concreta e vai atrás dos dados que respondem a ela.</p>
+      <p lang="en">I study Artificial Intelligence at PUC-Rio and intern at ICA, the university's computational intelligence lab. Every project here starts with a concrete question and goes after the data that answers it.</p>
+      <ul class="contatos">
+        <li><a href="https://github.com/juan-barross">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juan-barrosss">LinkedIn</a></li>
+        <li><a href="mailto:juanbarros192@gmail.com">E-mail</a></li>
+        <li><a href="assets/Juan_Barros_Curriculo.pdf"><span lang="pt">Currículo em PDF</span><span lang="en">Résumé, in Portuguese (PDF)</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sobre" id="sobre" aria-labelledby="sobre-titulo">
+    <h2 id="sobre-titulo" class="sobre-titulo"><span lang="pt">Sobre</span><span lang="en">About</span></h2>
+    <p class="manifesto" lang="pt">Hoje estagio no ICA, onde construo um agente de IA para geocientistas da Petrobras. Este ano também fui monitor de Modelagem e Programação e líder do AWS Campus Builder na PUC-Rio, onde estudo Inteligência Artificial.</p>
+    <p class="manifesto" lang="en">Today I intern at ICA, where I build an AI agent for Petrobras geoscientists. This year I was also a teaching assistant for Modeling and Programming and the AWS Campus Builder lead at PUC-Rio, where I study Artificial Intelligence.</p>
+
+    <ol class="trajetoria">
+      <li class="etapa">
+        <p class="etapa-quando"><span lang="pt">2026 até hoje</span><span lang="en">2026 to now</span></p>
+        <h3 class="etapa-titulo"><span lang="pt">Estagiário no ICA</span><span lang="en">Intern at ICA</span></h3>
+        <p class="etapa-onde"><span lang="pt">Laboratório de inteligência computacional da PUC-Rio</span><span lang="en">PUC-Rio's computational intelligence lab</span></p>
+        <div class="etapa-texto">
+          <p lang="pt">Construí a memória de um agente de IA feito para geocientistas da Petrobras: quem volta a uma conversa encontra o agente lembrando de onde parou.</p>
+          <p lang="en">I built the memory of an AI agent made for Petrobras geoscientists: when someone comes back to a conversation, the agent remembers where it stopped.</p>
+          <p lang="pt">Também conectei o agente a uma base de artigos científicos, descobri que 265 mil deles vinham sem resumo e ajustei o agente para dizer isso em vez de inventar um.</p>
+          <p lang="en">I also connected the agent to a database of scientific papers, found that 265,000 of them had no abstract, and changed the agent to say so instead of making one up.</p>
+        </div>
+      </li>
+      <li class="etapa">
+        <p class="etapa-quando">2026</p>
+        <h3 class="etapa-titulo"><span lang="pt">Líder do AWS Campus Builder</span><span lang="en">AWS Campus Builder lead</span></h3>
+        <p class="etapa-onde">Amazon Web Services, PUC-Rio</p>
+        <div class="etapa-texto">
+          <p lang="pt">Ajudei a trazer a AWS para dentro da PUC-Rio, organizando ações no campus e apresentando computação em nuvem para os colegas.</p>
+          <p lang="en">I helped bring AWS into PUC-Rio, organizing events on campus and presenting cloud computing to other students.</p>
+        </div>
+      </li>
+      <li class="etapa">
+        <p class="etapa-quando">2026</p>
+        <h3 class="etapa-titulo"><span lang="pt">Monitor de Modelagem e Programação</span><span lang="en">Teaching assistant, Modeling and Programming</span></h3>
+        <p class="etapa-onde">PUC-Rio</p>
+        <div class="etapa-texto">
+          <p lang="pt">Tirava dúvidas de Python e modelagem durante as aulas, explicando no ritmo de cada colega.</p>
+          <p lang="en">I answered questions about Python and modeling during class, explaining at each student's pace.</p>
+        </div>
+      </li>
+      <li class="etapa">
+        <p class="etapa-quando"><span lang="pt">até dez 2028</span><span lang="en">until Dec 2028</span></p>
+        <h3 class="etapa-titulo"><span lang="pt">Inteligência Artificial</span><span lang="en">Artificial Intelligence</span></h3>
+        <p class="etapa-onde"><span lang="pt">Bacharelado, PUC-Rio</span><span lang="en">Bachelor's degree, PUC-Rio</span></p>
+      </li>
+    </ol>
+
+    <div class="faixa" role="region" aria-label="Ferramentas / Tools">
+      <ul class="faixa-trilho">
+        <li>Python</li><li>SQL</li><li>dbt</li><li>MetricFlow</li><li>DuckDB</li><li>Power BI</li><li>LLMs</li><li lang="pt">agentes de IA</li><li lang="en">AI agents</li><li>LoRA</li><li>Modal</li><li>Streamlit</li><li>Git</li><li>AWS</li>
+      </ul>
+      <ul class="faixa-trilho" aria-hidden="true">
+        <li>Python</li><li>SQL</li><li>dbt</li><li>MetricFlow</li><li>DuckDB</li><li>Power BI</li><li>LLMs</li><li lang="pt">agentes de IA</li><li lang="en">AI agents</li><li>LoRA</li><li>Modal</li><li>Streamlit</li><li>Git</li><li>AWS</li>
+      </ul>
+    </div>
+  </section>
+
+  <article class="projeto" id="lacuna" aria-labelledby="lacuna-titulo">
+    <header class="projeto-cabeca">
+      <h2 id="lacuna-titulo">Lacuna</h2>
+      <p class="projeto-sub"><span lang="pt">Contratos que não chegam ao portal federal</span><span lang="en">Contracts that never reach the federal portal</span></p>
+    </header>
+
+    <p class="cifra"><span lang="pt">1 em 4</span><span lang="en">1 in 4</span></p>
+    <p class="cifra-legenda" lang="pt">contratos publicados nos diários oficiais de 13 cidades do RJ não aparece no PNCP, o portal nacional de contratações públicas.</p>
+    <p class="cifra-legenda" lang="en">contracts published in the official gazettes of 13 cities in Rio de Janeiro state has no match in PNCP, Brazil's national public procurement portal.</p>
+
+    <figure class="mapa-extratos">
+      <div class="tela-extratos">
+        <canvas id="extratos" role="img" aria-label="3.877 extratos, um quadrado para cada. 1.780 encontraram par no PNCP, 83 têm par provável, 661 não têm par e 1.353 não dão para comparar."></canvas>
+        <p class="ficha" id="ficha" hidden></p>
+      </div>
+      <figcaption>
+        <ul class="legenda">
+          <li><i class="amostra casou"></i><span lang="pt">tem par no PNCP</span><span lang="en">matched in PNCP</span> <b>1.780</b></li>
+          <li><i class="amostra provavel"></i><span lang="pt">par provável</span><span lang="en">likely match</span> <b>83</b></li>
+          <li><i class="amostra sem-par"></i><span lang="pt">sem par</span><span lang="en">no match</span> <b>661</b></li>
+          <li><i class="amostra fora"></i><span lang="pt">sem valor ou fora do escopo</span><span lang="en">no value or out of scope</span> <b>1.353</b></li>
+        </ul>
+        <p lang="pt">Cada quadrado é um extrato lido, e cada coluna é uma cidade. Passe o mouse ou toque para ver os números.</p>
+        <p lang="en">Each square is one notice I read, and each column is a city. Hover or tap to see the numbers.</p>
+      </figcaption>
+    </figure>
+
+    <div class="projeto-corpo">
+      <div class="texto">
+        <p lang="pt">As prefeituras publicam o resumo de cada contrato no diário oficial e também registram o contrato no PNCP. Quis saber se as duas coisas batem. Li 3.877 extratos pelo Querido Diário e procurei cada um no portal. Dos 2.524 que dava para comparar, 661 não tinham par.</p>
+        <p lang="en">City halls publish a summary of each contract in their official gazette and also register the contract in PNCP. I wanted to know if the two agree. I read 3,877 notices through Querido Diário and looked for each one in the portal. Of the 2,524 that could be compared, 661 had no match.</p>
+        <p lang="pt">Os extratos não seguem um formato fixo. Para tirar deles empresa, CNPJ, valor e data, ajustei um Qwen2.5 de 7B com LoRA e treinei na Modal. No teste, ele acertou 400 de 409 campos. As regras que eu tinha escrito antes acertavam 337.</p>
+        <p lang="en">The notices have no fixed format. To pull out company, tax ID, amount and date, I fine-tuned a 7B Qwen2.5 with LoRA, trained on Modal. On the test set it got 400 of 409 fields right. The rules I had written before got 337.</p>
+        <p lang="pt">Um extrato sem par não prova irregularidade. Ele mostra que a informação não chegou ao portal. Ainda falta conferir à mão uma amostra dos pares que o sistema encontrou.</p>
+        <p lang="en">A notice with no match does not prove wrongdoing. It shows the information never reached the portal. I still need to check a sample of the matches by hand.</p>
+      </div>
+      <aside class="ficha-tecnica">
+        <h3><span lang="pt">Feito com</span><span lang="en">Built with</span></h3>
+        <p>Python, Qwen2.5-7B, LoRA, Modal, Streamlit, Querido Diário, API do PNCP</p>
+        <h3><span lang="pt">Ver</span><span lang="en">See it</span></h3>
+        <ul class="saidas">
+          <li><a href="https://github.com/juan-barross/lacuna"><span lang="pt">Código no GitHub</span><span lang="en">Code on GitHub</span></a></li>
+          <li><a href="https://huggingface.co/juan1211/lacuna-extrator-qwen2.5-7b-lora"><span lang="pt">Modelo no Hugging Face</span><span lang="en">Model on Hugging Face</span></a></li>
+          <li><a href="https://huggingface.co/spaces/juan1211/lacuna-extrator"><span lang="pt">Testar o extrator</span><span lang="en">Try the extractor</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </article>
+
+  <article class="projeto" id="reconcile" aria-labelledby="reconcile-titulo">
+    <header class="projeto-cabeca">
+      <h2 id="reconcile-titulo">Reconcile</h2>
+      <p class="projeto-sub"><span lang="pt">Uma pergunta, três respostas</span><span lang="en">One question, three answers</span></p>
+    </header>
+
+    <p class="pergunta" lang="pt">Quantos lojistas a Olist conquistou em março de 2018?</p>
+    <p class="pergunta" lang="en">How many sellers did Olist win in March 2018?</p>
+
+    <div class="respostas" role="group" aria-label="Respostas por área">
+      <button type="button" class="resposta" aria-pressed="false" data-regra="marketing">
+        <span class="resposta-numero">167</span>
+        <span class="resposta-area"><span lang="pt">marketing</span><span lang="en">marketing</span></span>
+      </button>
+      <button type="button" class="resposta" aria-pressed="false" data-regra="vendas">
+        <span class="resposta-numero">147</span>
+        <span class="resposta-area"><span lang="pt">vendas</span><span lang="en">sales</span></span>
+      </button>
+      <button type="button" class="resposta" aria-pressed="false" data-regra="operacao">
+        <span class="resposta-numero">25</span>
+        <span class="resposta-area"><span lang="pt">operação</span><span lang="en">operations</span></span>
+      </button>
+    </div>
+    <p class="regra" id="regra" aria-live="polite">
+      <span data-regra-texto="nenhuma"><span lang="pt">Toque num número para ver como cada área conta.</span><span lang="en">Tap a number to see how each team counts.</span></span>
+      <span data-regra-texto="marketing" hidden><span lang="pt">Marketing conta pela data do primeiro contato com o lojista.</span><span lang="en">Marketing counts by the date of the first contact with the seller.</span></span>
+      <span data-regra-texto="vendas" hidden><span lang="pt">Vendas conta pela data em que o contrato foi assinado.</span><span lang="en">Sales counts by the date the contract was signed.</span></span>
+      <span data-regra-texto="operacao" hidden><span lang="pt">Operação conta pela data da primeira venda do lojista.</span><span lang="en">Operations counts by the date of the seller's first sale.</span></span>
+    </p>
+
+    <div class="projeto-corpo">
+      <div class="texto">
+        <p lang="pt">Nenhuma área está errada. Cada uma responde a uma pergunta diferente que leva o mesmo nome. Medi de onde vem cada diferença com os dados reais da Olist e juntei as regras numa camada única de oito métricas em dbt e MetricFlow, cada uma com dono e definição escrita. Depois reintroduzi cinco divergências numa cópia do banco para ver se os testes pegavam cada uma.</p>
+        <p lang="en">No team is wrong. Each one answers a different question that goes by the same name. I measured where every gap comes from using Olist's real data and put the rules into a single layer of eight metrics in dbt and MetricFlow, each with an owner and a written definition. Then I brought five of the gaps back into a copy of the database to check that the tests caught each one.</p>
+        <p lang="pt">Por fim, fiz as mesmas 48 perguntas de negócio a um agente de IA de dois jeitos.</p>
+        <p lang="en">Finally, I asked an AI agent the same 48 business questions in two ways.</p>
+        <div class="placar" aria-hidden="true">
+          <div class="placar-linha"><span class="placar-nome"><span lang="pt">escrevendo SQL no dado bruto</span><span lang="en">writing SQL on raw data</span></span><span class="celulas" data-acertos="25" data-total="48"></span><b>25</b></div>
+          <div class="placar-linha"><span class="placar-nome"><span lang="pt">consultando a camada única</span><span lang="en">querying the single layer</span></span><span class="celulas" data-acertos="48" data-total="48"></span><b>48</b></div>
+        </div>
+        <p lang="pt">Com o dado bruto, ele acertou 25. Com a camada única, acertou as 48 e ainda gastou menos: US$ 0,55 contra US$ 0,84.</p>
+        <p lang="en">With raw data it got 25 right. With the single layer it got all 48, and spent less: US$ 0.55 against US$ 0.84.</p>
+      </div>
+      <aside class="ficha-tecnica">
+        <h3><span lang="pt">Feito com</span><span lang="en">Built with</span></h3>
+        <p>dbt, MetricFlow, DuckDB, Python, GitHub Actions</p>
+        <h3><span lang="pt">Ver</span><span lang="en">See it</span></h3>
+        <ul class="saidas">
+          <li><a href="https://github.com/juan-barross/reconcile"><span lang="pt">Código no GitHub</span><span lang="en">Code on GitHub</span></a></li>
+          <li><a href="https://github.com/juan-barross/reconcile/blob/main/docs/a_reuniao.md"><span lang="pt">A reunião, diferença por diferença</span><span lang="en">The meeting, gap by gap</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </article>
+
+  <article class="projeto" id="persuadables" aria-labelledby="persuadables-titulo">
+    <header class="projeto-cabeca">
+      <h2 id="persuadables-titulo">Persuadables</h2>
+      <p class="projeto-sub"><span lang="pt">Para quem vale mandar a campanha</span><span lang="en">Who is worth messaging</span></p>
+    </header>
+
+    <p class="cifra">53%</p>
+    <p class="cifra-legenda" lang="pt">das compras que só acontecem por causa da campanha estão nos 30% de clientes que o meu modelo escolheu.</p>
+    <p class="cifra-legenda" lang="en">of the purchases that only happen because of the campaign sit in the 30% of customers my model picked.</p>
+
+    <figure class="efeito">
+      <div class="efeito-linha" style="--valor:1.6"><span class="efeito-nome"><span lang="pt">modelo de propensão</span><span lang="en">propensity model</span></span><span class="efeito-barra"></span><b>1,6 p.p.</b></div>
+      <div class="efeito-linha" style="--valor:3.3"><span class="efeito-nome"><span lang="pt">mandar ao acaso</span><span lang="en">sending at random</span></span><span class="efeito-barra"></span><b>3,3 p.p.</b></div>
+      <div class="efeito-linha destaque" style="--valor:5.9"><span class="efeito-nome"><span lang="pt">meu modelo de uplift</span><span lang="en">my uplift model</span></span><span class="efeito-barra"></span><b>5,9 p.p.</b></div>
+      <figcaption lang="pt">Aumento na taxa de compra entre os 30% escolhidos por cada estratégia.</figcaption>
+      <figcaption lang="en">Lift in purchase rate among the 30% each strategy picks.</figcaption>
+    </figure>
+
+    <div class="projeto-corpo">
+      <div class="texto">
+        <p lang="pt">Usei o teste de campanha da X5 RetailHero, uma rede de varejo russa: 200 mil clientes, metade sorteada para receber a mensagem. A compra subiu de 60,3% para 63,7%. Quase todo mundo que comprou teria comprado de qualquer jeito.</p>
+        <p lang="en">I used the campaign test from X5 RetailHero, a Russian retail chain: 200,000 customers, half of them drawn at random to get the message. Purchases went from 60.3% to 63.7%. Almost everyone who bought would have bought anyway.</p>
+        <p lang="pt">O modelo de propensão põe no topo quem já compraria sem a mensagem, e nos 30% que ele escolhe o efeito fica abaixo de mandar ao acaso. O modelo de uplift procura o contrário: quem só compra se receber. Quem mais reage é quem gastava pouco e estava há mais tempo sem comprar.</p>
+        <p lang="en">The propensity model ranks first the people who would buy without the message, and in the 30% it picks the effect falls below sending at random. The uplift model looks for the opposite: people who only buy if they get it. Those who react most spent little and had gone the longest without buying.</p>
+      </div>
+      <aside class="ficha-tecnica">
+        <h3><span lang="pt">Feito com</span><span lang="en">Built with</span></h3>
+        <p>Python, S-learner, X-learner, bootstrap, Streamlit, LangChain</p>
+        <h3><span lang="pt">Ver</span><span lang="en">See it</span></h3>
+        <ul class="saidas">
+          <li><a href="https://github.com/juan-barross/persuadables"><span lang="pt">Código no GitHub</span><span lang="en">Code on GitHub</span></a></li>
+          <li><a href="https://github.com/juan-barross/persuadables/blob/main/docs/memorando.md"><span lang="pt">Memorando para o CRM</span><span lang="en">Memo to the CRM team</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </article>
+
+  <footer class="fim">
+    <p class="fim-convite"><span lang="pt">Vamos conversar?</span><span lang="en">Want to talk?</span></p>
+    <a class="fim-email" href="mailto:juanbarros192@gmail.com">juanbarros192@gmail.com</a>
+    <ul class="contatos">
+      <li><a href="https://github.com/juan-barross">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/juan-barrosss">LinkedIn</a></li>
+      <li><a href="assets/Juan_Barros_Curriculo.pdf"><span lang="pt">Currículo em PDF</span><span lang="en">Résumé (PDF)</span></a></li>
+    </ul>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
+<script src="movimento.js" defer></script>
+</body>
+</html>
